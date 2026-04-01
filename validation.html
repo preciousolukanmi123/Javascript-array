@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validation Checker</title>
+    <style>
+        body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    width: 400px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.result-box {
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 6px;
+    background: #e9ecef;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Specific styling for the length button to span across if needed */
+button:last-child {
+    grid-column: span 2;
+}
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Validation Checker</h2>
+        
+        <input type="text" id="userInput" placeholder="Type something here...">
+        
+        <div id="result" class="result-box">Result will appear here</div>
+
+        <div class="button-grid">
+            <button onclick="checkSpace()">Check for Space</button>
+            <button onclick="checkDigits()">Check for Digits</button>
+            <button onclick="checkAlphanumeric()">Check Digits & Letters</button>
+            <button onclick="checkSpecial()">Check Hyphens & Underscores</button>
+            <button onclick="checkLength()">Check Length</button>
+        </div>
+    </div>
+
+</body>
+<script>
+    const input = document.getElementById('userInput');
+const result = document.getElementById('result');
+
+function updateResult(message, isSuccess) {
+    result.textContent = message;
+    result.style.color = isSuccess ? "#28a745" : "#dc3545";
+}
+
+function checkSpace() {
+    const val = input.value;
+    if (val.includes(' ')) {
+        updateResult("Contains spaces 🚫", false);
+    } else {
+        updateResult("No spaces found ✅", true);
+    }
+}
+
+function checkDigits() {
+    const hasDigits = /\d/.test(input.value);
+    if (hasDigits) {
+        updateResult("Contains digits ✅", true);
+    } else {
+        updateResult("No digits found 🚫", false);
+    }
+}
+
+function checkAlphanumeric() {
+    // Checks if the string contains at least one letter AND one digit
+    const hasLetters = /[a-zA-Z]/.test(input.value);
+    const hasDigits = /\d/.test(input.value);
+    
+    if (hasLetters && hasDigits) {
+        updateResult("Mix of letters & numbers ✅", true);
+    } else {
+        updateResult("Needs both letters & numbers 🚫", false);
+    }
+}
+
+function checkSpecial() {
+    const hasSpecials = /[-_]/.test(input.value);
+    if (hasSpecials) {
+        updateResult("Contains - or _ ✅", true);
+    } else {
+        updateResult("No - or _ found 🚫", false);
+    }
+}
+
+function checkLength() {
+    const len = input.value.length;
+    updateResult(`Character count: ${len}`, true);
+}
+</script>
+</html>

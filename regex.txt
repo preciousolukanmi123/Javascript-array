@@ -1,0 +1,34 @@
+Regex means Regular Expression
+What is Regex? A pattern language used to:
+-find text
+-validate text
+-extract text
+-replace text
+
+The general rule is - /pattern/
+
+Example:
+const sentence = "I am a student"
+const regex = /student/
+
+console.log(regex.test(sentence)) // checking if the regex is found in the given text. Regex returns a boolean value
+
+Note:
+/student/ - checks if 'student' exists in the variable
+/\d/ - checks for digits 0-9
+/\w/ - checks for letters and numbers
+/\s/ - checks for whitespaces
+
++ - must contain one or more e.g. /\d*/
+* - can contain zero or more e.g. /\d*/
+^ - start of string
+$ - end of string
+{3} - must contain 3 characters or 3+ {3, }
+?= - lookahead
+.* - any character
+[A-z] - check for upppercase
+
+/pattern/flags/
+/g/ - how many occurences
+/i/ - case insensitive
+/m/ - multiline

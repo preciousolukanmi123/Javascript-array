@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Regex - regular expression -->
+</body>
+<script>
+    // const statement = "Good morning. Welcome to class";
+
+    // const phone_number = "+09057007527"
+
+    // //[] - character set
+    // // ^ - starts with
+    // // const regex = /to/;
+
+    // const regex = /^[+]/
+
+    // console.log(regex.test(phone_number));
+
+ 
+    // Validate inputs - phone number validation
+    // Digits/Numbers
+    // {} - length
+    // a-z
+    const phone_number = "+12347123456"
+    // const digitCheck = /[0-9]+[ ^a-z]/
+    const digitCheck = /^[+]+\d{11}$/
+
+
+    if (digitCheck.test(phone_number)) {
+        console.log('Phone number is valid');
+    } else {
+        console.log("Invalid phone number");
+    }
+
+    //Password = length, uppercase, lowercase, special characters
+
+    const password = "@Precious@468778"
+    // const passwordCheck = /\w{8}/;
+    const passwordCheck = /[\w][!@*&*^$%]/;
+
+
+    if (passwordCheck.test(password)) {
+        console.log('password is correct');
+    } else {
+        console.log('Invalid');
+        
+    }
+    
+    const userPassword = "aJ474483&*878#@"
+
+    //Uppercase ?= 
+    const upperRegex = /(?=.*[A-Z])/;
+    if (upperRegex.test(userPassword)) {
+        console.log('Password has an uppercase');
+    } else {
+        console.log('No uppercase');
+    }
+
+    const lowerRegex = /(?=.*[a-z])/;
+    if (lowerRegex.test(userPassword)) {
+        console.log('Password has an lowercase');
+    } else {
+        console.log('No lowercase');
+    }
+
+const digitRegex = /(?=.*\d)/;
+    if (digitRegex.test(userPassword)) {
+        console.log('Password has a digit');
+    } else {
+        console.log('No digit');
+    }
+
+    const specialRegex = /(?=.*[$%^!@&*()_+><])/;
+    if (specialRegex.test(userPassword)) {
+        console.log('Password has a special character');
+    } else {
+        console.log('No special character');
+    }
+
+    const lengthCheck = /.{8}/;
+    if (lengthCheck.test(userPassword)) {
+        console.log('Password meets length check');
+    } else {
+        console.log('Increase password length');
+    }
+</script>
+</html>

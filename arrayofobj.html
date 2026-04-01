@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    
+    <!-- Create a form to add products - name, price, description -->
+     <div action="" class="my-4">
+        <div class="mx-2 gap-2">
+
+            <div class="form-group">
+                <label for="">Product Name</label>
+                <input type="text" class="form-control" placeholder="Rocket" id="product_name">
+            </div>
+
+            <div class="form-group">
+                <label for="">Price</label>
+                <input type="number" class="form-control" placeholder="$0.00" id="price">
+            </div>
+
+            <div class="form-group">
+                <label for="">Description</label>
+                <textarea type="text" class="form-control"  id="description"></textarea>
+            </div>
+        </div>
+
+        <button class="btn btn-dark w-50 mx-3 mt-3" onclick="addProduct()" id="btn1">Add Product</button>
+
+        <!-- <button class="btn btn-dark w-50 mx-3 mt-3" onclick="editBtn()" id="btn2">Edit Product</button> -->
+    </div>
+
+
+    <!-- Search Features -->
+
+    <div class="">
+        <input type="text" class="form-control
+         w-50" placeholder="Search for a product..." onkeyup="searchProduct(event)">
+    </div>
+    
+    <div id="productsDiv" class="mx-2 my-4 row d-flex"></div>
+
+    <div id="display"></div>    
+</body>
+<script src="arrayofobj.js"></script>
+</html>
+
+<!-- Assignment: Create a registration page - firstname, lastname, emali address, matric no (auto-generated), courses, gender (male & female). Display the information using a table. Add delete feature -->
+

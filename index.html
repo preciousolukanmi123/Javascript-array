@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <input type="text" class="form-control w-25 mx-2 my-2" id="userInput">
+    <button class="btn btn-dark my-2 mx-2" onclick="addStudents()">Create Students</button>
+    <div id="display"></div>
+
+    <ul id="list">
+    </ul>
+
+    <button class="btn btn-danger" onclick="removeLast()">Remove Last student</button>
+    <table class="table" id="table">
+        <tr>
+            <th>S/N</th>
+            <th>Name</th>
+            <th>Actions</th>
+        </tr>
+    </table>
+</body>
+<script src="script.js"></script>
+</html>

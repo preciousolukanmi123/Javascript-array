@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" id="userInput">
+     <p id="display">Password must have an uppercase</p>
+     <p id="display1">Password must have an lowercase</p>
+     <p id="display2">Password must have a digit</p>
+     <p id="display3">Password must have a special character</p>
+     <p id="display4">Password must meets length check</p>
+     <!-- <button onclick="logIn()">Log in</button> -->
+    
+</body>
+<script>
+
+    const user = document.getElementById('userInput')
+
+    user.addEventListener('input', () => {
+
+    const upperRegex = /(?=.*[A-Z])/.test(user.value);
+    if (upperRegex) {
+        console.log('Password has an uppercase');
+    display.innerHTML = `<p style="color: green;">Password has an uppercase</p>`
+    } else {
+        console.log('No uppercase');
+        display.innerHTML = `<p style="color: red;">No uppercase</p>`
+
+    }
+
+    const lowerRegex = /(?=.*[a-z])/.test(user.value);
+    if (lowerRegex) {
+        console.log('Password has an lowercase');
+        display1.innerHTML = `<p style="color: green;">Password has an lowercase</p>`
+
+    } else {
+        console.log('No lowercase');
+        display1.innerHTML = `<p style="color: red;">No lowercase</p>`
+    }
+
+    const digitRegex = /(?=.*\d)/.test(user.value);
+    if (digitRegex) {
+        console.log('Password has a digit');
+        display2.innerHTML = `<p style="color: green;">Password has a digit</p>`
+    } else {
+        console.log('No digit');
+        display2.innerHTML = `<p style="color: red;">No digit</p>`
+    }
+
+    const specialRegex = /(?=.*[!@#$%^&*()_+><])/.test(user.value);
+    if (specialRegex) {
+        console.log('Password has a special character');
+        display3.innerHTML = `<p style="color: green;">Password has a special character</p>`
+    } else {
+        console.log('No special character');
+        display3.innerHTML = `<p style="color: red;">No special character</p>`
+    }
+
+    const lengthCheck = /.{8}/.test(user.value);
+    if (lengthCheck) {
+        console.log('Password meets length check');
+        display4.innerHTML = `<p style="color: green;">Password meets length check</p>`
+    } else {
+        console.log('Increase password length');
+        display4.innerHTML = `<p style="color: red;">Increase password length</p>`
+    }
+    })
+
+</script>
+</html>
